@@ -25,12 +25,11 @@ jobs:
           unzip -q JARVIS-Android.zip -d /tmp/jarvis
           projeto=$(find /tmp/jarvis -name settings.gradle -print -quit)
           if [ -z "$projeto" ]; then
-            echo "Nao encontrei settings.gradle no ZIP."
+            echo "Projeto nao encontrado."
             exit 1
           fi
           pasta=$(dirname "$projeto")
-          cp -a "$pasta"/. .
-          rm -rf /tmp/jarvis
+          rsync -av --exclude='.github' --exclude='.git' "$pasta"/ ./
 
       - name: Salvar projeto
         run: |
