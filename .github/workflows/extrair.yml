@@ -1,0 +1,33 @@
+
+name: Organizar projeto JARVIS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  organizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Extrair projeto
+        run: |
+          unzip -q JARVIS-Android.zip -d /tmp/jarvis
+          cp -a /tmp/jarvis/JARVIS-Android/. .
+          rm -rf /tmp/jarvis
+
+      - name: Salvar arquivos organizados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração encontrada."
+            exit 0
+          fi
+          git commit -m "Organizar projeto JARVIS"
+          git push
